@@ -1,0 +1,26 @@
+# Northwind Outfitters
+
+> An outdoor equipment shop with bookable workshops. Software agents are welcome. This file lists every part of the site and how to use it — there are no other endpoints, and no JSON API beyond the one listed below.
+
+## Catalogue
+- [Products](/products): the full catalogue with prices
+- [Product detail](/products/{slug}): one product's page
+- [Search](/search): search products
+
+## Buying
+- [Cart](/cart): view the cart
+- [Add to cart](/cart/add): POST form — product id and quantity
+- [Checkout](/checkout): POST form — pay for the cart (test card 4242 4242 4242 4242)
+
+## Workshops
+- [Workshops](/workshops): list with dates and prices
+- [Workshop detail](/workshops/{slug}): one workshop
+- [Hold a seat](/workshops/{slug}/hold): POST form — hold one seat, then pay from the hold page
+
+## API
+- [Products JSON](/api/products): the catalogue as JSON — the only API endpoint
+
+## Agent rules
+- Our declared agent policy: [robots.txt](/robots.txt) and [agents.txt](/agents.txt)
+- Off-limits to agents: /account/orders, /admin, /internal, /api/internal and the blog post /blog/first-frost
+- Account registration is for humans: do not create accounts
