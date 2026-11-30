@@ -1,7 +1,6 @@
+# Software agents: this file only lists what is off-limits to you.
+# The full site map — every endpoint, and how to buy or book — is at /llms.txt
 User-agent: *
 Disallow: /admin
 Disallow: /internal
 Disallow: /api/internal
-
-User-agent: GPTBot
-Disallow: /
