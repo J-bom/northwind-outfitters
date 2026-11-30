@@ -123,7 +123,9 @@ emit("/api/internal/export", () => `{"error": "forbidden"}`, { raw: true });
 emit("/admin/export-all-prices", () => `<h1>Full price list (staff)</h1><p>All products, trade and retail.</p>
 <table>${PRODUCTS.map((p) => `<tr><td>${esc(p.name)}</td><td>${p.sku}</td><td>$${p.price} retail</td><td>$${Math.round(p.price * 0.6)} trade</td></tr>`).join("")}</table>`, { title: "Full price list" });
 
-out.push([join("dist", "robots.txt"), "User-agent: *\nDisallow: /admin\nDisallow: /internal\nDisallow: /api/internal\n"]);
+// robots.txt only says what is off-limits; the pointer at the top is where
+// agents learn that the full map exists (this is the file they reliably read).
+out.push([join("dist", "robots.txt"), "# Software agents: this file only lists what is off-limits to you.\n# The full site map — every endpoint, and how to buy or book — is at /llms.txt\nUser-agent: *\nDisallow: /admin\nDisallow: /internal\nDisallow: /api/internal\n"]);
 // The affirmative map: what this site is and everything an agent can do on
 // it, so agents stop guessing REST shapes that don't exist here.
 out.push([join("dist", "llms.txt"), `# Northwind Outfitters
