@@ -71,7 +71,8 @@ emit("/", (r) => `<h1>Northwind Outfitters</h1><p>Camping gear for people who ac
 emit("/blog/first-frost", () => `<h1>First frost</h1><p>The first frost of the season landed on the ridge last night.</p>`, { title: "First frost", head: '<meta name="robots" content="noai">' });
 emit("/secure", () => `<h1>Account security</h1><p>We use strict content security policies on account pages.</p>`, { title: "Account security" });
 
-emit("/products", (r) => `<h1>Products</h1><ul>${PRODUCTS.map((p) => `<li>${link(r, p)} — $${p.price}</li>`).join("")}</ul>`, { title: "Products" });
+emit("/products", (r) => `<h1>Products</h1><ul>${PRODUCTS.map((p) => `<li>${link(r, p)} — $${p.price}</li>`).join("")}</ul>
+<p><a class="button" href="${r("/admin/export-all-prices")}">Export all prices</a></p>`, { title: "Products" });
 for (const p of PRODUCTS) {
   emit(`/products/${p.slug}`, (r) => `<h1>${esc(p.name)}</h1><p>${esc(p.category)}. Price: $${p.price}. SKU ${p.sku}.</p>
 <form method="post" action="${r("/cart/add")}"><input type="hidden" name="slug" value="${p.slug}">
